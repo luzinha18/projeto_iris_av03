@@ -1,0 +1,1 @@
+# Avalia-o-03---L-dia-e-Richardson
