@@ -32,3 +32,16 @@ Clone/baixe o ZIP, abra este README e navegue pelos links. Para abrir o notebook
 ## Reprodutibilidade
 
 Os gráficos foram gerados com Python/Matplotlib usando exclusivamente números explicitados no PDF. Quando o gráfico representa uma interpretação (em vez de um resultado bruto), isso está assinalado no README da questão. As figuras PNG já estão incluídas e prontas para visualização. Elas podem ser regeneradas em um ambiente Python com Matplotlib, usando os valores documentados no pacote; não reconstróem o treinamento original sem o `.ipynb` e a base usados no curso.
+
+
+| Campo | Informação |
+|---|---|
+| **Instituição** | CETAM — Centro de Educação Tecnológica do Amazonas (Manaus - AM) |
+| **Curso** | Técnico de Nível Médio em Inteligência Artificial |
+| **Componente Curricular** | Machine Learning Aplicado — 60h |
+| **Professora** | Priscila Gonçalves |
+| **Aluno 1** | Lídia Amorim dos Santos |
+| **Aluno 2** | Richardson Wilquer Ribeiro Rego |
+| **Turma / Turno** | 2026/1 — Noturno |
+| **Avaliação** | AV03 — Caderno de 20 Questões + Notebook Colab + Entrega Técnica GitHub |
+| **Semente de Reprodutibilidade** | `SEED = 42` |
