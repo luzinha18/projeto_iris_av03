@@ -10,10 +10,10 @@
 
 | Recurso | Descrição | Link Rápido |
 | :--- | :--- | :--- |
-| 📓 **Notebook Completo** | Código executado no Google Colab (Aulas 01 a 20) | [Abrir no Google Colab](./notebook_av03_completo.ipynb) |
+| 📓 **Notebook Completo** | Código executado no Google Colab (Aulas 01 a 20) | [Abrir no Google Colab](./ML_Aplicado_Iris_Completo_Aulas_1_a_20.ipynb) |
 | 📝 **Caderno de Questões** | Índice de respostas comentadas (Questões 01 a 20) | [Acessar Pasta `/questoes`](./questoes/README.md) |
 | 📈 **Galeria de Gráficos** | Visualização numerada de todas as figuras geradas | [Acessar Pasta `/graficos`](./graficos/README.md) |
-| 📄 **Base de Dados** | Dataset clássico de Ronald Fisher (`iris.csv`) | [Visualizar `iris.csv`](./iris.csv) |
+| 📄 **Base de Dados** | Base Iris usada pelo notebook | [Consultar o notebook original](./ML_Aplicado_Iris_Completo_Aulas_1_a_20.ipynb) |
 
 ---
 
@@ -29,10 +29,10 @@ O projeto utiliza a base **Iris** (150 amostras, 4 atributos morfométricos em c
 
 | Tarefa | Métrica Principal | Baseline | Meta Estabelecida | Resultado Esperado | Status |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Classificação (Espécie)** | Acurácia Global | `0,333` | `>= 0,930` | `0,967` (29/30 acertos) | ✅ Atingida |
+| **Classificação (Espécie)** | Acurácia Global | `0,333` | `>= 0,930` | `0,933` (28/30 acertos) | ✅ Atingida |
 | **Classificação (Espécie)** | Recall Mínimo por Classe | `0,000` | `>= 0,900` | `0,900` (*versicolor* / *virginica*) | ✅ Atingida |
-| **Regressão (`comp_petala`)** | Coeficiente $R^2$ | `0,000` | `>= 0,900` | `~0,975` (MAE `~0,18 cm`) | ✅ Atingida |
-| **Agrupamento ($k=3$)** | Silhueta / ARI | — | Estrutura clara | Silhueta `~0,55` / ARI `~0,73` | ✅ Atingida |
+| **Regressão (`comp_petala`)** | Coeficiente $R^2$ | `-0,002` | `>= 0,900` | `0,970` (MAE `~0,23 cm`) | ✅ Atingida |
+| **Agrupamento ($k=3$)** | Silhueta / ARI | — | Estrutura clara | Silhueta `0,459` / ARI `0,620` | ✅ Atingida |
 
 ---
 

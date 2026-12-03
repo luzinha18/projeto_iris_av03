@@ -26,3 +26,8 @@
 ---
 
 [⬅️ Anterior: Questão 12](./questao_12.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 14 ➡️](./questao_14.md)
+### 📈 Gráfico da Questão 13
+
+![Figura da Questão 13: Curvas para diagnóstico de overfitting e underfitting.](../graficos/fig_13_01_regularizacao_overfit.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_13_01_regularizacao_overfit.png)

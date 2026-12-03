@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 7.1](../graficos/fig_07_01_fronteira_logi
 ---
 
 [⬅️ Anterior: Questão 06](./questao_06.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 08 ➡️](./questao_08.md)
+### 📈 Gráfico da Questão 07
+
+![Figura da Questão 07: Sigmoide e classificação probabilística do notebook.](../graficos/fig_07_01_fronteira_logistica.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_07_01_fronteira_logistica.png)

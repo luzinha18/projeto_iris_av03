@@ -26,3 +26,8 @@
 ---
 
 [⬅️ Anterior: Questão 04](./questao_04.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 06 ➡️](./questao_06.md)
+### 📈 Gráfico da Questão 05
+
+![Figura da Questão 05: Divisão estratificada e transformação de escalas.](../graficos/fig_05_01_divisao_pipeline.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_05_01_divisao_pipeline.png)

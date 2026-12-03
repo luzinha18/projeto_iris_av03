@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 15.1](../graficos/fig_15_01_cotovelo_silh
 ---
 
 [⬅️ Anterior: Questão 14](./questao_14.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 16 ➡️](./questao_16.md)
+### 📈 Gráfico da Questão 15
+
+![Figura da Questão 15: Inércia e silhueta para escolha de k.](../graficos/fig_15_01_cotovelo_silhueta.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_15_01_cotovelo_silhueta.png)

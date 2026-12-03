@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 17.1](../graficos/fig_17_01_pca_tsne.png)
 ---
 
 [⬅️ Anterior: Questão 16](./questao_16.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 18 ➡️](./questao_18.md)
+### 📈 Gráfico da Questão 17
+
+![Figura da Questão 17: PCA e t-SNE, combinados a partir das figuras do notebook.](../graficos/fig_17_01_pca_tsne.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_17_01_pca_tsne.png)

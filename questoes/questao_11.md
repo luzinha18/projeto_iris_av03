@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 11.1](../graficos/fig_11_01_matriz_confus
 ---
 
 [⬅️ Anterior: Questão 10](./questao_10.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 12 ➡️](./questao_12.md)
+### 📈 Gráfico da Questão 11
+
+![Figura da Questão 11: Matriz de confusão e curvas ROC extraídas do notebook.](../graficos/fig_11_01_matriz_confusao_roc.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_11_01_matriz_confusao_roc.png)

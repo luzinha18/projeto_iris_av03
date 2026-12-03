@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 14.1](../graficos/fig_14_01_kmeans_cluste
 ---
 
 [⬅️ Anterior: Questão 13](./questao_13.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 15 ➡️](./questao_15.md)
+### 📈 Gráfico da Questão 14
+
+![Figura da Questão 14: K-Means nas medidas de pétala.](../graficos/fig_14_01_kmeans_clusters.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_14_01_kmeans_clusters.png)

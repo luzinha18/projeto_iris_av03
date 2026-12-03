@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 9.1](../graficos/fig_09_01_importancia_rf
 ---
 
 [⬅️ Anterior: Questão 08](./questao_08.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 10 ➡️](./questao_10.md)
+### 📈 Gráfico da Questão 09
+
+![Figura da Questão 09: Random Forest: métricas e importância das variáveis.](../graficos/fig_09_01_importancia_rf.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_09_01_importancia_rf.png)

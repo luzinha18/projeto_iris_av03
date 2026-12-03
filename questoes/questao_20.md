@@ -26,3 +26,8 @@
 ---
 
 [⬅️ Anterior: Questão 19](./questao_19.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md)
+### 📈 Gráfico da Questão 20
+
+![Figura da Questão 20: Metas previstas e resultados no teste final.](../graficos/fig_20_01_canvas_metas_teste.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_20_01_canvas_metas_teste.png)

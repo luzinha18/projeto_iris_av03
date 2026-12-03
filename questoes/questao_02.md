@@ -30,3 +30,8 @@ A coluna `codigo_etiqueta` é artificial e carrega informação gerada **após**
 ---
 
 [⬅️ Anterior: Questão 01](./questao_01.md) | [🏠 Início AV03](../README.md) | [Próxima: Questão 03 ➡️](./questao_03.md)
+### 📈 Gráfico da Questão 02
+
+![Figura da Questão 02: Baseline, acurácia-meta e recall-meta do projeto.](../graficos/fig_02_01_canvas_metas.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_02_01_canvas_metas.png)

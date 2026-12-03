@@ -34,4 +34,10 @@ O desempenho deve ser medido em dados que **não** foram utilizados na criação
 
 ---
 
+### 📈 Gráfico da Questão 01
+
+![Figura da Questão 01: Comparação das acurácias da regra manual e da árvore.](../graficos/fig_01_01_fundamentos_acuracia.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_01_01_fundamentos_acuracia.png)
+
 [⬅️ Índice de Questões](./README.md) | [🏠 Início AV03](../README.md) | [Próxima: Questão 02 ➡️](./questao_02.md)

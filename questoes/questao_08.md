@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 8.1](../graficos/fig_08_01_arvore_decisao
 ---
 
 [⬅️ Anterior: Questão 07](./questao_07.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 09 ➡️](./questao_09.md)
+### 📈 Gráfico da Questão 08
+
+![Figura da Questão 08: Árvore de decisão, regras e medidas de importância.](../graficos/fig_08_01_arvore_decisao.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_08_01_arvore_decisao.png)

@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 16.1](../graficos/fig_16_01_dendrograma_d
 ---
 
 [⬅️ Anterior: Questão 15](./questao_15.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 17 ➡️](./questao_17.md)
+### 📈 Gráfico da Questão 16
+
+![Figura da Questão 16: Comparação dos métodos de agrupamento nas íris.](../graficos/fig_16_01_dendrograma_dbscan.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_16_01_dendrograma_dbscan.png)

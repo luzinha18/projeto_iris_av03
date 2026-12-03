@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 4.1](../graficos/fig_04_01_outliers_escal
 ---
 
 [⬅️ Anterior: Questão 03](./questao_03.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 05 ➡️](./questao_05.md)
+### 📈 Gráfico da Questão 04
+
+![Figura da Questão 04: Outliers pelo IQR e comparação de escalas, extraídos do notebook.](../graficos/fig_04_01_outliers_escalas.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_04_01_outliers_escalas.png)

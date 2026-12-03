@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 6.1](../graficos/fig_06_01_regressao_peta
 ---
 
 [⬅️ Anterior: Questão 05](./questao_05.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 07 ➡️](./questao_07.md)
+### 📈 Gráfico da Questão 06
+
+![Figura da Questão 06: Previsões e resíduos da regressão no notebook.](../graficos/fig_06_01_regressao_petala.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_06_01_regressao_petala.png)

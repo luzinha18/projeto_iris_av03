@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 10.1](../graficos/fig_10_01_margens_svm.p
 ---
 
 [⬅️ Anterior: Questão 09](./questao_09.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 11 ➡️](./questao_11.md)
+### 📈 Gráfico da Questão 10
+
+![Figura da Questão 10: SVM linear e RBF em dados artificiais de luas.](../graficos/fig_10_01_margens_svm.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_10_01_margens_svm.png)

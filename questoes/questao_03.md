@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 3.1](../graficos/fig_03_01_distribuicoes_
 ---
 
 [⬅️ Anterior: Questão 02](./questao_02.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 04 ➡️](./questao_04.md)
+### 📈 Gráfico da Questão 03
+
+![Figura da Questão 03: Distribuições e boxplots das medidas por espécie, extraídos do notebook.](../graficos/fig_03_01_distribuicoes_eda.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_03_01_distribuicoes_eda.png)

@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 12.1](../graficos/fig_12_01_curvas_aprend
 ---
 
 [⬅️ Anterior: Questão 11](./questao_11.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 13 ➡️](./questao_13.md)
+### 📈 Gráfico da Questão 12
+
+![Figura da Questão 12: Validação cruzada e desempenho dos modelos.](../graficos/fig_12_01_curvas_aprendizado.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_12_01_curvas_aprendizado.png)

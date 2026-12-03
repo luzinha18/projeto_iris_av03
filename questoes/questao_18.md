@@ -29,3 +29,8 @@ Visualizar figura correspondente: [Fig 18.1](../graficos/fig_18_01_interpretabil
 ---
 
 [⬅️ Anterior: Questão 17](./questao_17.md) | [🏠 Início AV03](../README.md) | [📑 Índice](./README.md) | [Próxima: Questão 19 ➡️](./questao_19.md)
+### 📈 Gráfico da Questão 18
+
+![Figura da Questão 18: Importância e interpretações do modelo, extraídas do notebook.](../graficos/fig_18_01_interpretabilidade_pdp.png)
+
+[Abrir a imagem em tamanho original](../graficos/fig_18_01_interpretabilidade_pdp.png)
