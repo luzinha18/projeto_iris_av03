@@ -42,7 +42,6 @@ Os gráficos foram gerados com Python/Matplotlib usando exclusivamente números 
 | **Professora** | Priscila Gonçalves |
 | **Aluno 1** | Lídia Amorim dos Santos |
 | **Aluno 2** | Richardson Wilquer Ribeiro Rego |
-
 | **Turma / Turno** | 2026/1 — Noturno |
 | **Avaliação** | AV03 — Caderno de 20 Questões + Notebook Colab + Entrega Técnica GitHub |
 | **Semente de Reprodutibilidade** | `SEED = 42` |
