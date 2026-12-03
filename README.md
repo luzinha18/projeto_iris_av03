@@ -45,3 +45,14 @@ O projeto utiliza a base **Iris** (150 amostras, 4 atributos morfométricos em c
 * **Fase 5 — Avaliação e Validação:** [Q11](./questoes/questao_11.md) · [Q12](./questoes/questao_12.md) · [Q13](./questoes/questao_13.md)
 * **Fase 6 — Não Supervisionado (Clusters e Projeções):** [Q14](./questoes/questao_14.md) · [Q15](./questoes/questao_15.md) · [Q16](./questoes/questao_16.md) · [Q17](./questoes/questao_17.md)
 * **Fase 7 — Comunicação, Interpretabilidade e Ética:** [Q18](./questoes/questao_18.md) · [Q19](./questoes/questao_19.md) · [Q20](./questoes/questao_20.md)
+
+
+## Material complementar da AV03
+
+Foi acrescentado um pacote complementar com resoluções comentadas e gráficos individuais, sem substituir os arquivos existentes.
+
+- [Abrir o pacote — README e índice das questões 01–20](./material_av03_complementar/README.md)
+- [Apresentação da avaliação e resultados esperados](./material_av03_complementar/README_AVALIACAO.md)
+- [Notebook de apoio com as respostas comentadas](./material_av03_complementar/04_colab/resolucoes_av03.ipynb)
+- [Notebook original completo de aulas 1–20](./ML_Aplicado_Iris_Completo_Aulas_1_a_20.ipynb)
+- [PDF original da avaliação](./material_av03_complementar/01_documentos/01-AVALIACAO-AV03-original.pdf)

@@ -1,0 +1,228 @@
+{
+  "fonte": "01-AVALIAÇÃOAV03.pdf",
+  "notebook_original_anexado": false,
+  "respostas_de_aluno_anexadas": false,
+  "sementes_mencionada_no_pdf": 42,
+  "questoes": {
+    "01": {
+      "titulo": "Programação tradicional × aprendizado de máquina",
+      "eixo": "Fundamentos",
+      "respostas": {
+        "a) Tipos de problema": "(i) espécie da flor: **classificação**; (ii) comprimento da pétala: **regressão**; (iii) grupos naturais: **agrupamento**; (iv) resumir quatro medidas em duas coordenadas: **redução de dimensionalidade**.",
+        "b) Comparação entre regra manual e árvore": "Não é uma comparação justa o bastante para declarar superioridade: a regra manual foi construída observando gráficos e a árvore foi aprendida em uma metade específica; a diferença pode refletir partição, amostra e ajuste. A comparação deve usar o mesmo protocolo de validação/teste não usado na criação de cada regra. O próprio resultado (0,960 vs. 0,907) é evidência descritiva nessa metade B, não prova geral.",
+        "c) Previsões da árvore": "comp_petala = 1,8 → **setosa**; 4,6 → **versicolor**; 5,3 → **virginica**, aplicando os cortes 2,70 e 4,95 cm.",
+        "d) Dados não vistos": "Medir em dados não usados no ajuste estima a capacidade de generalizar e evita confundir memorização/ajuste com desempenho em flores novas."
+      },
+      "descricao_grafico": "Gráfico comparativo das acurácias fornecidas para as duas abordagens; não é uma reexecução do notebook."
+    },
+    "02": {
+      "titulo": "Canvas de projeto, vazamento de dados e critérios de sucesso",
+      "eixo": "Planejamento e vazamento",
+      "respostas": {
+        "a) codigo_etiqueta": "Não serve porque é artificial e não estará disponível/legítima no uso real; codifica a resposta ou informação posterior ao alvo, gerando vazamento e desempenho enganoso. Pergunta de verificação: **“Esta variável estaria disponível no momento real da previsão e foi obtida sem conhecer a resposta?”**",
+        "b) Variáveis candidatas": "(A) larg_petala e (C) comp_sepala são medidas legítimas de entrada, conforme o projeto. (B) especie_confirmada_pelo_botanico revela diretamente o rótulo-alvo e é vazamento. Se o momento de coleta dessas medidas mudar, isso deve ser conferido no contexto do uso.",
+        "c) Tolerância a erros": "Acurácia ≥ 0,93 em 30 casos exige ao menos ceil(27,9)=28 acertos, logo **no máximo 2 erros** (28/30 = 0,933). Há 10 casos por espécie; recall ≥ 0,90 exige 9 acertos em cada, portanto **no máximo 1 erro por espécie**.",
+        "d) Critério mensurável": "Exemplo: “No conjunto de teste bloqueado de 30 flores (10 por espécie), obter acurácia ≥ 0,93 (baseline 0,333) e recall ≥ 0,90 em cada espécie; para o alvo contínuo comp_petala, obter R² ≥ 0,90. O teste é usado somente na avaliação final.”"
+      },
+      "descricao_grafico": "Visualização dos critérios de sucesso e do baseline declarados no enunciado; os limiares são metas, não novas medições."
+    },
+    "03": {
+      "titulo": "Dicionário de dados e exploração (EDA)",
+      "eixo": "Exploração de dados",
+      "respostas": {
+        "a) Medida que separa setosa": "**comp_petala**. A média de setosa (1,46 cm) fica 2,80 cm abaixo de versicolor (4,26) e 4,09 cm abaixo de virginica (5,55), diferenças muito maiores que os desvios informados (0,17; 0,47; 0,55). larg_petala também separa bem (0,24 contra 1,33 e 2,03), mas a separação absoluta das médias é maior no comprimento.",
+        "b) Correlação não é causalidade": "Não. A correlação 0,96 descreve associação, não prova que uma medida cause a outra. As médias de ambas crescem entre espécies, de modo que a separação entre grupos pode elevar a correlação geral; espécie, desenvolvimento e outros fatores podem explicar associação.",
+        "c) Linhas diferentes": "A comparação apontou duas linhas distintas (36 e 39); o PDF não informa uma causa conclusiva. O procedimento correto é investigar origem, versões e valores, não substituir silenciosamente. Registrar fonte, diferença encontrada e decisão (mantida a cópia do projeto ou aplicada correção documentada) preserva rastreabilidade.",
+        "d) Sobreposição": "O par que mais se sobrepõe é **versicolor e virginica**, especialmente nas medidas de pétala. Isso antecipa mais confusões entre essas classes; setosa tende a ficar mais separada."
+      },
+      "descricao_grafico": "Médias ± desvios-padrão de comprimento e largura da pétala por espécie, transcritos da Tabela 3.3."
+    },
+    "04": {
+      "titulo": "Qualidade dos dados: faltantes, duplicadas e outliers",
+      "eixo": "Qualidade de dados",
+      "respostas": {
+        "a) Limites do IQR": "IQR = Q3 − Q1 = 3,30 − 2,80 = **0,50 cm**. Limite inferior = 2,80 − 1,5×0,50 = **2,05 cm**; superior = 3,30 + 0,75 = **4,05 cm**. 4,4 cm está acima e 2,0 cm abaixo: ambos são **candidatos** a outlier.",
+        "b) Manter outliers e duplicatas": "Valores extremos plausíveis não devem ser removidos apenas por regra estatística: podem representar variação real; manter e documentar evita apagar sinal válido. Linhas idênticas podem ser observações legítimas, não duplicação acidental comprovada; sem proveniência, excluir pode alterar a população. Investigar origem e executar análise de sensibilidade é prudente.",
+        "c) Ordenação dos RMSE": "Menor → maior: **k-NN (0,211), regressão iterativa (0,261), média por espécie (0,322), média da coluna (0,946), mediana da coluna (1,010)**. Neste experimento, imputações que usam relações entre atributos recuperaram melhor as células; estatísticas globais ignoram essas relações. Ajustar imputadores/vizinhos somente no treino evita que a validação/teste influencie a preparação (vazamento).",
+        "d) 14 ausências": "Havia 12 células apagadas; ao detectar/converter o valor impossível e a vírgula deslocada como inválidos, mais 2 células viraram ausentes: total **14**."
+      },
+      "descricao_grafico": "RMSE das cinco estratégias e limites IQR calculados com Q1 e Q3 fornecidos."
+    },
+    "05": {
+      "titulo": "Escala, codificação, divisão e pipeline",
+      "eixo": "Preparação",
+      "respostas": {
+        "a) Estratificação": "A divisão mantém aproximadamente as proporções das classes em cada subconjunto. Como Iris tem três classes equilibradas (50 de cada), isso garante treino, validação e teste representativos e comparáveis.",
+        "b) Escalas": "z(comp_sepala=6,7) = (6,7 − 5,837)/0,861 = **1,003** aproximadamente (cerca de 1 desvio acima da média). Min–Max(comp_petala=4,0) = (4,0 − 1,10)/(6,90 − 1,10) = 2,90/5,80 = **0,50**.",
+        "c) Ajustar só no treino": "Média/desvio/mínimo/máximo do conjunto completo incorporariam informação da validação/teste. Em um Pipeline, o transformador aprende esses parâmetros no treino durante fit e apenas aplica transform aos outros conjuntos; em validação cruzada, o pipeline é ajustado dentro de cada dobra.",
+        "d) One-hot": "Com 3 espécies e drop=\"first\", são geradas **2 colunas**. Codificar como 0, 1 e 2 impõe uma ordem e distâncias numéricas artificiais entre categorias nominais."
+      },
+      "descricao_grafico": "Divisão estratificada informada no PDF e demonstração numérica das transformações."
+    },
+    "06": {
+      "titulo": "Regressão linear: comprimento da pétala",
+      "eixo": "Regressão",
+      "respostas": {
+        "a) Previsões e inclinação": "ŷ = 1,0657 + 2,2450×larg_petala. Para 1,0 cm: **3,3107 cm**; para 2,0 cm: **5,5557 cm**. b1 indica aumento previsto médio de 2,245 cm no comprimento da pétala para cada aumento de 1 cm na largura, dentro deste modelo simples.",
+        "b) Queda de MAE e metas": "Redução = (0,431−0,174)/0,431×100 = **59,63%** (aprox. 59,6%). Os modelos 1, 2 e 3 superam o baseline de R² (0,907; 0,974; 0,982 > −0,002) e todos atingem a meta R² ≥ 0,90; o baseline não.",
+        "c) Resíduos": "Média 0,060 cm, próxima de zero, sugere pouco viés médio global, mas não prova que os erros sejam pequenos ou uniformes. Curvatura nos resíduos indica estrutura não linear não capturada pelo modelo ou especificação inadequada.",
+        "d) Coeficiente de espécie": "Mantidas constantes as medidas incluídas, especie_virginica = 1,886 representa diferença prevista de 1,886 cm em relação à categoria de referência usada na codificação. É uma associação condicional do modelo, não efeito causal; a referência precisa ser confirmada no notebook original."
+      },
+      "descricao_grafico": "MAE, RMSE e R² dos modelos e baseline da Tabela 6.5."
+    },
+    "07": {
+      "titulo": "Regressão logística: probabilidade, odds e limiar",
+      "eixo": "Classificação probabilística",
+      "respostas": {
+        "a) Sigmoide": "p(0)=**0,500**; p(2)=1/(1+e⁻²)=7,389/8,389≈**0,881**; p(−2)=1/(1+e²)=1/8,389≈**0,119**.",
+        "b) Odds ratio": "Mantendo as demais variáveis constantes, aumento de 1 desvio-padrão em larg_petala multiplica as odds estimadas de virginica por **17,107**. Isso não significa multiplicar a probabilidade por 17,107.",
+        "c) Verdadeiros positivos e trade-off": "TP ≈ precisão × número previsto: limiar 0,20: 0,67×15≈**10**; 0,50: 0,90×10=**9**; 0,80: 1,00×6=**6**. O limiar baixo recupera mais virginicas (recall maior), mas inclui mais falsos alarmes; limiar alto eleva precisão, mas deixa passar mais casos.",
+        "d) Escolha do limiar": "Para triagem em que perder uma virginica é mais grave, escolheria **0,20** entre os três avaliados, pois recall=1,00 (confirmar o custo dos falsos alarmes e calibrar no conjunto de validação). A equipe responsável pelo uso — em diálogo com especialistas e partes interessadas — define o limiar conforme custos e capacidade operacional, não o algoritmo sozinho."
+      },
+      "descricao_grafico": "Precisão e recall nos três limiares informados."
+    },
+    "08": {
+      "titulo": "k-NN e árvore de decisão",
+      "eixo": "Modelos supervisionados",
+      "respostas": {
+        "a) k-NN e escala": "k=1 pode memorizar cada ponto de treino (acurácia 1,000), mas generalizar pior (0,900 na validação), sinal de alta variância. k-NN depende de distâncias: medidas em escalas diferentes dominariam sem padronização. Árvore divide por limiares de uma variável por vez, sendo em geral invariável a mudanças monotônicas de escala.",
+        "b) Gini": "Gini raiz = 1−3(1/3)² = **2/3 ≈0,667**. Filho esquerdo (30 setosas puras): **0**. Filho direito (30+30 em duas classes): 1−2(1/2)²=**0,5**. Gini ponderado = (30/90)×0 + (60/90)×0,5 = **1/3 ≈0,333**.",
+        "c) Aplicar regras": "X: comp_petala 4,0>2,45; larg_petala 1,3≤1,65; comp_petala≤5,00 → **versicolor**. Y: 5,2>2,45; 1,5≤1,65; 5,2>5,00; comp_sepala 6,5>6,15 → **virginica**. Z: 5,0>2,45 e larg_petala 1,9>1,65 → **virginica**.",
+        "d) Importâncias": "A árvore usou sobretudo comp_petala (0,516) e larg_petala (0,468); comp_sepala teve contribuição pequena (0,017) e larg_sepala nula nesse ajuste. Importância não prova causalidade, nem garante estabilidade ou irrelevância universal da variável."
+      },
+      "descricao_grafico": "Acurácias treino/validação por k e decomposição do Gini na primeira divisão."
+    },
+    "09": {
+      "titulo": "Random Forest",
+      "eixo": "Ensembles",
+      "respostas": {
+        "a) Construção e estabilidade": "Cada árvore recebe amostra bootstrap das linhas e, em cada divisão, considera subconjunto aleatório de atributos: duas fontes de aleatoriedade. Predições são agregadas por voto/média; árvores menos correlacionadas reduzem variância. As árvores isoladas variaram de 0,767 a 0,967 (média 0,911); a floresta alcançou 0,933 na validação e 0,978 OOB, ilustrando estabilidade neste experimento.",
+        "b) OOB": "Para cada árvore, OOB são linhas que ficaram fora de sua amostra bootstrap; agregando suas previsões obtém-se uma estimativa interna sem reservar validação separada. A fração fora é aproximadamente **e⁻¹ ≈ 36,8%** (cerca de 37%).",
+        "c) Regressão": "Com R² praticamente empatado (floresta 0,983 vs linear 0,982), escolheria a **regressão linear** se simplicidade e interpretação forem prioritárias; diferença pequena deve ser julgada por incerteza e validação. Florestas de regressão fazem previsões médias de folhas, tendem a ser descontínuas e não extrapolam bem além da faixa observada.",
+        "d) Desvio de importância": "Desvio 0,356 alto em relação à média 0,440 mostra que a importância de larg_petala varia consideravelmente entre árvores; atributos correlacionados podem ser escolhidos de forma intercambiável. A média isolada não conta toda a estabilidade."
+      },
+      "descricao_grafico": "Comparação entre desempenho individual e conjunto e importâncias com dispersão."
+    },
+    "10": {
+      "titulo": "SVM, kernels e parâmetro C",
+      "eixo": "SVM",
+      "respostas": {
+        "a) C": "C controla a penalização de erros/margens violadas: C maior ajusta mais rigidamente os dados e pode reduzir a margem ou aumentar sobreajuste. No poly, C=0,1 teve acurácia treino/validação 0,833/0,800 e 66 vetores de suporte; C=10 e 100 chegaram a 0,989/0,967, com 20 e 12 vetores. Menos vetores não significa automaticamente melhor generalização.",
+        "b) RBF e luas": "As luas têm fronteira não linear; o kernel RBF pode formar fronteiras curvas, ao contrário do linear, explicando 0,933 contra 0,856. Isso não demonstra que RBF seja melhor na Iris: conjunto, geometria, hiperparâmetros e validação são diferentes.",
+        "c) Diferenças inconclusivas": "Uma única divisão de validação pequena tem variabilidade; diferenças podem depender de quais flores caíram nela. Use validação cruzada estratificada (idealmente repetida), compare médias e dispersões e faça seleção dentro do treino.",
+        "d) Fluxo Wine": "Fluxo metodológico: definir alvo e métrica/baseline → separar teste estratificado e mantê-lo intocado → ajustar preparação/modelos e hiperparâmetros só em treino (CV) → escolher modelo → ajustar configuração selecionada no treino → abrir teste uma única vez e reportar 0,972. O número é estimativa honesta se essa separação e ausência de vazamento foram respeitadas; o PDF resume, mas não detalha todo o protocolo, então a confiabilidade depende dessa condição."
+      },
+      "descricao_grafico": "Acurácia treino/validação e número de vetores de suporte para o kernel polinomial; dados artificiais de luas."
+    },
+    "11": {
+      "titulo": "Métricas de classificação: matriz de confusão, AUC e custo",
+      "eixo": "Avaliação",
+      "respostas": {
+        "a) Classe versicolor": "Tratando versicolor como positiva: VP=**9**, FN=**1**, FP=**1** (uma setosa/virginica prevista versicolor; na matriz, 1 virginica), VN=**19**. Precisão=9/(9+1)=**0,90**; recall=9/(9+1)=**0,90**; F1=**0,90**.",
+        "b) Acurácia e médias": "Acurácia global=(10+9+9)/30=**28/30=0,933**. Macro calcula a média simples das métricas por classe; ponderada atribui peso proporcional ao número de exemplos de cada classe. Aqui as três classes têm suporte igual, então macro e ponderada coincidem.",
+        "c) AUC": "AUC resume a capacidade de ordenar positivos acima de negativos ao longo de vários limiares (área sob a curva ROC). Não depende de um único limiar fixo porque integra o desempenho em todos os limiares considerados.",
+        "d) Custo": "Limiar 0,50: 2 FN×5 + 1 FP×1 = **11**. Limiar 0,70: 6 FN×5 + 0 FP×1 = **30**. Para custos 1 (FP) e 5 (FN), limiar decisório teórico de probabilidades calibradas = C_FP/(C_FP+C_FN)=1/(1+5)=**0,167**. Isso é diferente da fórmula FP/(FP+FN) se FP/FN forem contagens observadas; a expressão do enunciado provavelmente refere-se aos custos."
+      },
+      "descricao_grafico": "Matriz de confusão da validação conforme Tabela 11.1."
+    },
+    "12": {
+      "titulo": "Métricas de regressão e validação cruzada",
+      "eixo": "Avaliação e validação",
+      "respostas": {
+        "a) MAE/RMSE dos cinco erros": "Erros: −0,161; 0,001; 0,028; −0,274; 0,012. MAE=(0,161+0,001+0,028+0,274+0,012)/5=**0,0952 cm**. RMSE=√[(0,025921+0,000001+0,000784+0,075076+0,000144)/5]=**0,1428 cm** (aprox.). RMSE excede MAE porque eleva erros ao quadrado e dá peso maior ao erro de magnitude 0,274.",
+        "b) R²": "R²=1−SSE/SST, em que SSE é soma dos quadrados dos resíduos e SST é soma dos quadrados das diferenças dos valores reais para sua média. 0,982 indica que o modelo explica cerca de 98,2% da variação observada na validação em relação ao baseline da média; não significa 98,2% de acertos.",
+        "c) Variação em 30 casos": "Amplitude 1,000−0,833=0,167; ×30≈**5 flores** (25 acertos versus 30, se acurácias arredondadas correspondem a contagens). Uma divisão única pode variar materialmente; reporte repetição/CV e dispersão.",
+        "d) Cinco dobras": "120/5=**24 flores por dobra**. A validação única deu 0,967 ao k-NN, mas na CV a logística teve média 0,958 (DP 0,029) e k-NN 0,925 (DP 0,019); o ranking da divisão única não é estável nem representativo por si só. A CV estima desempenho em várias partições."
+      },
+      "descricao_grafico": "Erros usados no cálculo e estatísticas de desempenho das 100 divisões."
+    },
+    "13": {
+      "titulo": "Overfitting e regularização",
+      "eixo": "Generalização e regularização",
+      "respostas": {
+        "a) Profundidades": "Profundidade 1: treino 0,633 − validação 0,617 = **0,016**; ambas baixas, diagnóstico de **underfitting**. Profundidade 6: 0,890 − 0,725 = **0,165**, gap grande e treino bem melhor: **overfitting**.",
+        "b) Lasso": "Na demonstração com 20 colunas de ruído, Lasso penaliza e zera coeficientes, selecionando 9 dos 23; teve R² validação 0,962 contra 0,941 na regressão simples e 0,888 no Ridge alpha=10. Isso pode ser adequado naquela simulação, mas não prova superioridade no problema real: resultado depende dos dados, escala, alpha e desenho da validação; deve-se comparar no mesmo protocolo.",
+        "c) Regra de um desvio": "O melhor SVM é 0,972±0,026; limite de um desvio abaixo da média melhor = 0,972−0,026=**0,946**. Logística 0,958 fica acima desse limite e é a mais simples (complexidade 1); pela regra de parcimônia, escolhe-se logística apesar da média menor.",
+        "d) Teste final": "Margem em relação à meta: 0,933−0,930=**0,003** (0,3 ponto percentual). Abrir o teste repetidamente permite ajustar escolhas ao resultado do teste e o transforma implicitamente em validação; uma única abertura preserva uma estimativa final menos enviesada. IC amplo (0,83–1,00) recomenda cautela."
+      },
+      "descricao_grafico": "Gap treino-validação e comparação dos modelos com ruído artificial."
+    },
+    "14": {
+      "titulo": "K-Means por dentro",
+      "eixo": "Agrupamento",
+      "respostas": {
+        "a) Passos": "Escolhe k centroides iniciais; atribui cada observação ao centroide mais próximo; recalcula cada centroide como a média dos pontos atribuídos; repete atribuição/recalculo até convergência ou limite de iterações. Na implementação mencionada, compara-se com scikit-learn.",
+        "b) Inércia e escala": "Inércia é a soma das distâncias quadráticas dos pontos aos centroides de seus grupos. Padronizar as quatro medidas evita que unidades/amplitudes maiores dominem as distâncias; a escolha de escala ainda expressa uma decisão sobre a importância relativa.",
+        "c) Inicialização": "Início aleatório pode colocar centroides em posições ruins; mínimos locais diferentes explicam inércia máxima 192,037 frente a mínima 140,966. Recomenda-se múltiplas inicializações e escolher a solução de menor inércia; k-means++ tende a iniciar de modo mais disperso.",
+        "d) ARI": "ARI compara a partição produzida com rótulos de referência, ajustando concordâncias esperadas ao acaso; perto de 1 indica concordância, perto de 0 desempenho semelhante ao acaso (pode ser negativo). A espécie fica oculta durante ajuste para evitar transformar avaliação externa em supervisão; só se compara no final."
+      },
+      "descricao_grafico": "Faixas de inércia por inicialização, usando os valores da Tabela 14.4; a Tabela 14.2 também informa uma execução com inércia 18,047."
+    },
+    "15": {
+      "titulo": "Escolha de k e interpretação dos clusters",
+      "eixo": "Seleção e interpretação de clusters",
+      "respostas": {
+        "a) Escolha de k": "Silhueta aponta **k=2** (0,580), mas o notebook escolhe **k=3** para examinar uma partição que separa setosa e subdivide o grupo versicolor/virginica, aproximando a pergunta didática sobre as três espécies. É uma decisão de objetivo/interpretação, não uma vitória universal de uma métrica.",
+        "b) Pureza": "Rotulando cada grupo pela classe majoritária: corretos = 50 + 39 + 36 = 125; pureza = 125/150 = **0,8333 (83,3%)**.",
+        "c) Queda de inércia": "k=2→3: 223,732−140,966=**82,766**. k=3→4: 140,966−114,618=**26,348**. A inércia não basta pois nunca aumenta quando se adiciona cluster; tende a favorecer k maior. Silhueta, interpretabilidade e objetivo devem ser considerados.",
+        "d) Padronização": "No experimento reportado, sem padronizar ARI=0,730 e silhueta=0,553; padronizado, ARI=0,620 e silhueta=0,459. A transformação mudou os pesos relativos das medidas e piorou esses índices nesse objetivo específico. Lição: escalar não melhora sempre; comparar decisões de escala justificadas e validar a estrutura no contexto."
+      },
+      "descricao_grafico": "Inércia e silhueta para k=2,3,4 e pureza de k=3; valores transcritos do enunciado."
+    },
+    "16": {
+      "titulo": "Hierárquico, DBSCAN e comparação de métodos",
+      "eixo": "Agrupamento por densidade e hierarquia",
+      "respostas": {
+        "a) Single e dendrograma": "Single pode encadear pontos próximos em uma cadeia longa e deixar um grupo minúsculo (100/49/1), inflando a silhueta sem produzir agrupamento útil. O dendrograma mostra a sequência/altura das fusões; saltos e ramos ajudam a inspecionar cortes, mas não substituem avaliação substantiva.",
+        "b) DBSCAN": "eps é o raio da vizinhança; min_samples é o mínimo de pontos (conforme definição/implementação, incluindo o próprio ponto) para região densa. eps=0,3 deixa 120/150=**80%** como ruído e ARI 0,088, por isso reprova. eps=0,7 deixa 8/150=**5,33%** de ruído e encontra 2 grupos: satisfaz ≥2 grupos e ≤10% ruído.",
+        "c) Luas e círculos": "K-Means cria regiões de Voronoi convexas e favorece grupos compactos; falha em formatos não convexos (ARI 0,247/−0,003). DBSCAN segue regiões de densidade e recupera as formas artificiais (ARI 1,000) quando seus parâmetros são apropriados.",
+        "d) Recomendação": "Para descrever três grupos comparáveis às espécies, o notebook aceita **K-Means (k=3; ARI 0,620)** ou **hierárquico Ward (ARI 0,615)**; são grupos de tamanho parecido e fáceis de explicar. Para descrever a estrutura natural sem impor três grupos, **DBSCAN (eps=0,7)** revela dois blocos (setosa e versicolor+virginica), com 8 ruídos (5,3%). A escolha depende do formato esperado, do tamanho da base e da necessidade de explicação."
+      },
+      "descricao_grafico": "ARI e percentagem de ruído de métodos/parâmetros listados; não representa os resultados artificiais da Tabela 16.4 que não foi incluída no PDF."
+    },
+    "17": {
+      "titulo": "Redução de dimensionalidade: PCA e t-SNE",
+      "eixo": "Redução de dimensionalidade",
+      "respostas": {
+        "a) Componentes": "São necessários **3 componentes** para manter pelo menos 99% (99,48%). Com 2, retêm-se 95,80%, perdendo **4,20%** da variância; também se perdem nuances das duas direções descartadas, embora tenham pouca variância. A acurácia de validação cruzada fornecida empata em 0,958 com 3 e 4 componentes.",
+        "b) Cargas": "PC1 (72,77%) combina positivamente comprimento/largura de pétala e comprimento de sépala (cargas 0,566; 0,581; 0,522) e negativamente largura de sépala (−0,263): eixo geral de tamanho/forma. PC2 (23,03%) é dominado por largura de sépala (0,926), com contribuições menores de comprimento de sépala (0,372), representando sobretudo essa dimensão.",
+        "c) t-SNE": "Cuidados: (1) fixar semente e comparar várias execuções/perplexidades; (2) não interpretar distâncias globais/tamanhos entre ilhas como quantitativos; (3) padronizar apropriadamente e escolher perplexity compatível com tamanho dos dados. Trustworthiness 0,990 em perplexity 20 é evidência de vizinhanças locais, mas não basta para declarar essa configuração “melhor”: avaliar estabilidade e finalidade/visualização.",
+        "d) Maldição da dimensionalidade": "A razão entre maior e menor distância aproxima-se de 0,158 em 1.000 dimensões: distâncias ficam relativamente parecidas. Métodos baseados em distância perdem contraste para definir vizinhos/grupos; seleção de atributos, redução dimensional e validação tornam-se importantes."
+      },
+      "descricao_grafico": "Variância explicada acumulada do PCA e medidas de trustworthiness do t-SNE."
+    },
+    "18": {
+      "titulo": "Reprodutibilidade, interpretabilidade e análise de erros",
+      "eixo": "Reprodutibilidade",
+      "respostas": {
+        "a) Semente": "Sem semente aparecem **2** valores distintos (0,933 e 0,900); com semente 42 aparece **1** valor (0,933). Fixar a semente torna partições/inicializações aleatórias reproduzíveis no mesmo ambiente, facilitando auditoria e comparação; não garante identidade em todo hardware/versão.",
+        "b) Seis arquivos e segurança": "Os seis artefatos do notebook são: `README.md` (documentação), `iris.csv` (dados), `metricas.json` (métricas finais), `modelo_classificacao.joblib` e `modelo_regressao.joblib` (modelos salvos) e `requirements.txt` (dependências/versões). Podem ir ao `.gitignore` caches (`__pycache__/`, `.ipynb_checkpoints/`) e modelos grandes (`*.joblib`), conforme a política do projeto. Nunca subir senhas, chaves de API ou dados pessoais reais; confira também licença e autorização dos dados.",
+        "c) Importâncias": "As três medidas concordam que larg_petala e comp_petala lideram. A ordem dos atributos de sépala varia: o coeficiente logístico dá maior peso absoluto a **comp_sepala** que a larg_sepala; a floresta por impureza também favorece comp_sepala, enquanto permutação põe larg_sepala ligeiramente acima. Os métodos medem coisas diferentes, atributos correlacionados repartem importância e importância não demonstra causalidade.",
+        "d) Acertos e recall": "Acurácia global=(40+38+37)/120=**115/120=0,9583 (95,8%)**. Recall: setosa 40/40=**1,00**; versicolor 38/40=**0,95**; virginica 37/40=**0,925**. Erros: 2 versicolor e 3 virginica. Examinar pares confundidos e casos, validar causas e discutir coleta/limiar; não corrigir ou excluir automaticamente sem evidência."
+      },
+      "descricao_grafico": "Importâncias de três métodos e contagem de acertos por classe conforme o enunciado."
+    },
+    "19": {
+      "titulo": "Comunicação de resultados: confiança",
+      "eixo": "Comunicação e incerteza",
+      "respostas": {
+        "a) Totais": "Flores: 3+25+44+48=**120**. Acertos: 1+22+44+48=**115**; erros=**5**; acurácia=115/120=**95,83%**. Os cinco erros estão nas faixas abaixo de 0,80: 2 em <0,60 e 3 em 0,60–0,80.",
+        "b) Encaminhamento": "Confiança <0,80 encaminha 3+25=**28 flores**, 28/120=**23,33%**. Captura os **5 erros observados** nesse conjunto, mas inclui 23 acertos (2+22=24 acertos dos encaminhados? Precisando: faixa<.6 tem 1 acerto/2 erros; faixa .6-.8 tem 22 acertos/3 erros; total 23 acertos e 5 erros. total 28). Logo, não confundir workload com número de erros; o custo operacional monetário depende do tempo/custo por revisão, não informado.",
+        "c) Resumo para gestor": "“No teste, o modelo classificou corretamente 93,3% das flores (intervalo de confiança de 83% a 100%). A avaliação usou 30 flores, dentro de uma base de 150. O intervalo é amplo, portanto a estimativa ainda tem incerteza. Os resultados justificam um piloto com acompanhamento e revisão dos casos incertos, não uma garantia de desempenho igual em qualquer população.”",
+        "d) Nota da rubrica": "Soma=4+3+3+4=14 de 16. Nota em 0–10 = 14/16×10 = **8,75**."
+      },
+      "descricao_grafico": "Acertos e totais em cada faixa de confiança; os valores da Tabela 19.2 somam 120."
+    },
+    "20": {
+      "titulo": "Apresentação final e Canvas previsto × realizado",
+      "eixo": "Síntese e apresentação",
+      "respostas": {
+        "a) Nota ponderada": "Nota = Σ(nota/4×peso). Para (3,4,4,3,2,4): 1,875+2,000+1,500+1,125+0,750+1,000 = **8,25/10**.",
+        "b) Roteiro de 10 minutos": "1,0+1,5+2,0+2,0+1,5+1,5+0,5 = **10,0 minutos**. Se houver um minuto excedente, reduzir primeiro repetição/contexto ou transições, preservando método, resultados, limitações e tempo de perguntas; priorizar de acordo com a rubrica e ensaiar com cronômetro.",
+        "c) Previsto × realizado": "Todas as metas foram atingidas: acurácia 0,933 ≥ 0,930; menor recall 0,900 ≥ 0,900; R² 0,970 ≥ 0,900. A **acurácia e o recall mínimo são frágeis**: uma mudança de um caso pode levar a acurácia a 0,900 e o recall de uma classe a 0,80. O intervalo de 95% da acurácia é amplo (0,83–1,00), pois o teste tem só 30 flores. A equipe deve declarar essas limitações e reportar o intervalo, não apenas a estimativa pontual.",
+        "d) Modelo mais simples": "Resposta sugerida: “O SVM teve a maior média (0,972 ± 0,026), mas a regressão logística (0,958 ± 0,031) está dentro de um desvio-padrão do melhor: 0,972−0,026=0,946. Como os desempenhos são próximos, escolhemos a logística por ser mais simples, explicável e fácil de manter.”"
+      },
+      "descricao_grafico": "Metas previstas e resultados no teste; margens calculadas a partir da Tabela 20.6."
+    }
+  }
+}
