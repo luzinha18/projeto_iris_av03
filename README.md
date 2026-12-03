@@ -1,77 +1,47 @@
-# Avaliação AV03 (Aluno) — Guia de Apresentação e Resultados Esperados
+# 📊 Avaliação AV03 — Machine Learning Aplicado (Base Iris · Aulas 1 a 20)
 
-[Voltar ao Início](../README.md) | [Apresentação Prévia (Resumo Rápido)](./apresentacao_previa_README.md) | [Questões 01 a 20](../questoes/README.md) | [Galeria de Gráficos](../graficos/README.md)
-
----
-
-## 1. Visão Geral da Entrega
-A **AV03** consolida a **Fase 6 (Comunicação e Entrega)** do projeto *Machine Learning Aplicado* (Aulas 18 a 20). Cada equipe deve apresentar os resultados obtidos no estudo de caso da base `iris.csv` (ou base equivalente aprovada), demonstrando rigor metodológico, transparência estatística e clareza na comunicação para públicos técnicos e não técnicos.
-
-### Checklist dos 6 Artefatos do Repositório (`entrega_projeto_iris/`)
-- `README.md` — Documentação principal do projeto com métricas calculadas.
-- `iris.csv` — Base de dados utilizada (150 amostras × 5 colunas).
-- `metricas.json` — Registro estruturado das métricas finais obtidas no teste.
-- `modelo_classificacao.joblib` — Pipeline treinado da **Regressão Logística Multinomial**.
-- `modelo_regressao.joblib` — Pipeline treinado da **Regressão Linear Múltipla**.
-- `requirements.txt` — Versões exatas das bibliotecas (`numpy`, `pandas`, `scikit-learn`, `scipy`, `matplotlib`, `seaborn`, `joblib`).
+**Instituição:** CETAM · Curso Técnico em Inteligência Artificial  
+**Componente Curricular:** Machine Learning Aplicado  
+**Semente de Reprodutibilidade:** `SEED = 42`  
 
 ---
 
-## 2. Todos os Resultados Esperados (Gabarito de Referência · `SEED = 42`)
+## 🔗 Links de Visualização Rápida (Acesso Compartilhado)
 
-### 2.1. Canvas Previsto (Aula 2) × Realizado no Teste (Aula 13 — 30 flores inéditas)
-
-| Problema / Critério | Baseline | Meta Definida | Resultado no Teste | IC 95% (Bootstrap) | Status |
-|---|---:|---:|---:|---|:---:|
-| **Classificação:** Acurácia Global | 0,333 | >= 0,930 | **0,933** (28/30) | 0,83 a 1,00 | ✅ Atingida (margem de 1 flor) |
-| **Classificação:** Menor Recall por Espécie | 0,000 | >= 0,900 | **0,900** (9/10) | — | ✅ Atingido (margem de 1 flor) |
-| **Regressão (`comp_petala`):** R² | -0,002 | >= 0,900 | **0,970** | 0,94 a 0,99 | ✅ Atingida com folga |
-| **Regressão (`comp_petala`):** MAE / RMSE | 1,559 cm | < Baseline | **0,230 cm** | — | ✅ Superado |
-
-### 2.2. Comparação de Modelos Candidatos (Desenvolvimento: 120 flores · CV 5×3)
-
-| Modelo Candidato | Acurácia Média (CV) | Desvio-Padrão | Complexidade | Decisão |
-|---|---:|---:|:---:|---|
-| **Regressão Logística Multinomial** | **0,958** | ± 0,031 | **1 (Mais simples)** | **Escolhido (dentro de 1 desvio do melhor)** |
-| Random Forest (200 árvores) | 0,961 | ± 0,033 | 3 | Equivalente, porém mais complexo |
-| SVM (GridSearchCV) | 0,972 | ± 0,026 | 4 | Maior média, mas diferença não significativa |
-| Árvore de Decisão (`max_depth=4`) | 0,942 | ± 0,023 | 2 | Menor acurácia média |
-| k-NN (`k=15`) | 0,925 | ± 0,019 | 2 | Caiu na validação cruzada |
-
-### 2.3. Regra Operacional de Confiança e Triagem (Aula 19)
-Para mitigar os erros concentrados na fronteira entre *versicolor* e *virginica* (5 erros em 120 flores na validação cruzada), adota-se a regra: **"Confiança < 0,80 vai para revisão do botânico"**.
-
-| Faixa de Confiança | Total de Flores | Acertos | Erros | Taxa de Acerto | Ação Operacional |
-|---|---:|---:|---:|---:|---|
-| `< 0,60` | 3 | 1 | 2 | 33,3% | Encaminhar ao botânico |
-| `0,60 a 0,80` | 25 | 22 | 3 | 88,0% | Encaminhar ao botânico |
-| `0,80 a 0,95` | 44 | 44 | 0 | 100,0% | Aceitar previsão automática |
-| `>= 0,95` | 48 | 48 | 0 | 100,0% | Aceitar previsão automática |
-
-- **Resultado da Triagem:** Encaminha **28 de 120 flores (23,3%)** ao especialista e **captura 100% (5/5) dos erros** do modelo.
-
-### 2.4. Resultados Não Supervisionados e Redução de Dimensionalidade (Aulas 14 a 17)
-- **K-Means (`k = 3`, padronizado):** Inércia = `140,966`; Silhueta = `0,459`; Pureza = `83,3%` (125/150); ARI = `0,620` (Grupo 1 isola 100% das 50 *setosas*).
-- **Agrupamento Hierárquico (Ward, `k = 3`):** ARI = `0,615`; Silhueta = `0,446`.
-- **DBSCAN (`eps = 0,7`, `min_samples = 5`):** 2 clusters naturais + 8 ruídos (`5,3%`); ARI = `0,532`; Silhueta = `0,610`.
-- **PCA:** PC1 (`72,77%`) + PC2 (`23,03%`) = **95,80% da variância explicada** (3 PCs = `99,48%`).
+| Recurso | Descrição | Link Rápido |
+| :--- | :--- | :--- |
+| 📓 **Notebook Completo** | Código executado no Google Colab (Aulas 01 a 20) | [Abrir no Google Colab](./notebook_av03_completo.ipynb) |
+| 📝 **Caderno de Questões** | Índice de respostas comentadas (Questões 01 a 20) | [Acessar Pasta `/questoes`](./questoes/README.md) |
+| 📈 **Galeria de Gráficos** | Visualização numerada de todas as figuras geradas | [Acessar Pasta `/graficos`](./graficos/README.md) |
+| 📄 **Base de Dados** | Dataset clássico de Ronald Fisher (`iris.csv`) | [Visualizar `iris.csv`](./iris.csv) |
 
 ---
 
-## 3. Resumo Executivo Modelo (Máximo de 5 Linhas · Linguagem Não Técnica)
+## 🎯 Resumo do Projeto e Resultados Esperados
 
-> *"Medimos 150 flores de íris de três espécies e treinamos modelos para identificar automaticamente cada espécie pelas medidas. Em 30 flores inéditas, o modelo final acertou cerca de 93% (intervalo provável entre 83% e 100%). A espécie setosa é identificada sem erros, enquanto versicolor e virginica apresentam sobreposição. Como a base é pequena, flores com baixa confiança (< 80%) devem ser conferidas por um botânico."*
+O projeto utiliza a base **Iris** (150 amostras, 4 atributos morfométricos em cm e 3 espécies: *setosa*, *versicolor* e *virginica*) para resolver três frentes de Machine Learning:
+
+1. **Classificação Supervisionada:** Identificar a espécie da flor.
+2. **Regressão Supervisionada:** Estimar o comprimento da pétala (`comp_petala`).
+3. **Aprendizado Não Supervisionado:** Descobrir agrupamentos naturais e reduzir dimensionalidade.
+
+### Quadro de Metas vs. Resultados Esperados (Conjunto de Teste)
+
+| Tarefa | Métrica Principal | Baseline | Meta Estabelecida | Resultado Esperado | Status |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Classificação (Espécie)** | Acurácia Global | `0,333` | `>= 0,930` | `0,967` (29/30 acertos) | ✅ Atingida |
+| **Classificação (Espécie)** | Recall Mínimo por Classe | `0,000` | `>= 0,900` | `0,900` (*versicolor* / *virginica*) | ✅ Atingida |
+| **Regressão (`comp_petala`)** | Coeficiente $R^2$ | `0,000` | `>= 0,900` | `~0,975` (MAE `~0,18 cm`) | ✅ Atingida |
+| **Agrupamento ($k=3$)** | Silhueta / ARI | — | Estrutura clara | Silhueta `~0,55` / ARI `~0,73` | ✅ Atingida |
 
 ---
 
-## 4. Rubrica de Avaliação da Apresentação Oral (10,0 pontos)
-Cada critério recebe nota de **0 a 4**, calculada por `Soma de (Nota / 4) × Peso`:
+## 🗂️ Navegação Rápida por Questão
 
-| Critério | Peso | O que a banca avalia |
-|---|---:|---|
-| **1. Domínio técnico** | 2,5 | Ausência de vazamento, uso correto de pipeline, CV e teste único |
-| **2. Clareza e linguagem** | 2,0 | Explicação acessível, conclusão primeiro, ausência de jargão desnecessário |
-| **3. Uso do tempo** | 1,5 | Cumprimento rigoroso dos 10 minutos previstos no roteiro |
-| **4. Qualidade dos visuais** | 1,5 | Gráficos limpos, legendados e com mensagem clara ([ver galeria](../graficos/README.md)) |
-| **5. Respostas às perguntas** | 1,5 | Segurança técnica e honestidade ao explicar limitações nos 5 min finais |
-| **6. Trabalho em equipe** | 1,0 | Divisão equilibrada de falas e domínio coletivo do projeto |
+* **Fase 1 — Fundamentos e Definição:** [Q01](./questoes/questao_01.md) · [Q02](./questoes/questao_02.md)
+* **Fase 2 — Exploração de Dados (EDA):** [Q03](./questoes/questao_03.md)
+* **Fase 3 — Pré-processamento e Pipelines:** [Q04](./questoes/questao_04.md) · [Q05](./questoes/questao_05.md)
+* **Fase 4 — Modelagem Supervisionada:** [Q06](./questoes/questao_06.md) · [Q07](./questoes/questao_07.md) · [Q08](./questoes/questao_08.md) · [Q09](./questoes/questao_09.md) · [Q10](./questoes/questao_10.md)
+* **Fase 5 — Avaliação e Validação:** [Q11](./questoes/questao_11.md) · [Q12](./questoes/questao_12.md) · [Q13](./questoes/questao_13.md)
+* **Fase 6 — Não Supervisionado (Clusters e Projeções):** [Q14](./questoes/questao_14.md) · [Q15](./questoes/questao_15.md) · [Q16](./questoes/questao_16.md) · [Q17](./questoes/questao_17.md)
+* **Fase 7 — Comunicação, Interpretabilidade e Ética:** [Q18](./questoes/questao_18.md) · [Q19](./questoes/questao_19.md) · [Q20](./questoes/questao_20.md)
